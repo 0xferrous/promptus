@@ -1,0 +1,37 @@
+{
+  "protocol_version": 1,
+  "surface_id": "permission.clipboard.42",
+  "revision": 1,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "immutable_interaction",
+  "presentation": {
+    "kind": "dialog",
+    "attention": "required",
+    "placement": "center",
+    "modality": "blocking",
+    "layer_shell": "prefer",
+    "dismissible": true,
+    "width": 580,
+    "trusted_title": "Ash Permission Service",
+    "trusted_subtitle": "Request from VM ash-dev"
+  },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["title", "requester", "details", "duration", "actions"], "gap": 4 },
+    { "type": "heading", "id": "title", "text": "Allow clipboard image access?", "provenance": "authority" },
+    { "type": "notice", "id": "requester", "severity": "info", "title": "Why this was requested", "body": "I need the screenshot currently in your clipboard to inspect the reported rendering problem.", "provenance": "requester" },
+    { "type": "definition_list", "id": "details", "items": [
+      { "term": "Access", "description": "Read the current clipboard image", "provenance": "authority" },
+      { "term": "Destination", "description": "VM ash-dev", "provenance": "authority" },
+      { "term": "Data returned", "description": "One image, if present", "provenance": "authority" }
+    ] },
+    { "type": "choice_group", "id": "duration", "binding": "/grant/duration", "label": "Permission duration", "mode": "single", "options": [
+      { "value": "once", "label": "Allow once", "description": "Ask again next time" },
+      { "value": "session", "label": "For this session", "description": "Available until the agent session ends" }
+    ] },
+    { "type": "action_bar", "id": "actions", "children": ["cancel", "allow"] },
+    { "type": "button", "id": "cancel", "label": "Deny", "action_id": "deny", "role": "cancel" },
+    { "type": "button", "id": "allow", "label": "Allow", "action_id": "allow", "role": "accept", "submit": ["/grant/duration"], "enabled_when": { "op": "present", "path": "/grant/duration" } }
+  ],
+  "initial_state": { "/grant/duration": "once" }
+}

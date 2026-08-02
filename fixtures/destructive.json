@@ -1,0 +1,23 @@
+{
+  "protocol_version": 1,
+  "surface_id": "confirm.destroy-vm",
+  "revision": 1,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "immutable_interaction",
+  "presentation": { "kind": "dialog", "attention": "required", "modality": "blocking", "layer_shell": "prefer", "dismissible": true, "width": 600, "trusted_title": "Ash Permission Service", "trusted_subtitle": "Destructive operation" },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["title", "warning", "details", "confirm", "actions"], "gap": 4 },
+    { "type": "heading", "id": "title", "text": "Destroy VM ash-test?", "provenance": "authority" },
+    { "type": "notice", "id": "warning", "severity": "danger", "title": "This cannot be undone", "body": "The VM and its writable disk state will be permanently removed.", "provenance": "authority" },
+    { "type": "definition_list", "id": "details", "items": [
+      { "term": "VM", "description": "ash-test", "provenance": "authority" },
+      { "term": "Disk state", "description": "12.4 GiB", "provenance": "authority" }
+    ] },
+    { "type": "checkbox", "id": "confirm", "binding": "/confirmed", "label": "I understand this permanently deletes the VM", "description": "Required before deletion" },
+    { "type": "action_bar", "id": "actions", "children": ["cancel", "destroy"] },
+    { "type": "button", "id": "cancel", "label": "Keep VM", "action_id": "cancel", "role": "cancel" },
+    { "type": "button", "id": "destroy", "label": "Destroy VM", "action_id": "destroy", "role": "destructive", "submit": ["/confirmed"], "enabled_when": { "op": "equals", "path": "/confirmed", "value": true } }
+  ],
+  "initial_state": { "/confirmed": false }
+}

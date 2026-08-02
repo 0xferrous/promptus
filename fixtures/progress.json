@@ -1,0 +1,19 @@
+{
+  "protocol_version": 1,
+  "surface_id": "progress.image-build",
+  "revision": 4,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "mutable_status",
+  "presentation": { "kind": "progress", "attention": "normal", "placement": "center", "modality": "modeless", "layer_shell": "prefer", "dismissible": false, "width": 540, "trusted_title": "Ash", "trusted_subtitle": "Building VM image" },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["title", "status", "progress", "details"], "gap": 4 },
+    { "type": "heading", "id": "title", "text": "Building ash-dev", "provenance": "authority" },
+    { "type": "status", "id": "status", "severity": "info", "text": "Copying Nix store closure" },
+    { "type": "progress_bar", "id": "progress", "value": 0.62, "label": "62%" },
+    { "type": "definition_list", "id": "details", "items": [
+      { "term": "Completed", "description": "1.8 GiB", "provenance": "authority" },
+      { "term": "Remaining", "description": "1.1 GiB", "provenance": "authority" }
+    ] }
+  ]
+}

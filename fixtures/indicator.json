@@ -1,0 +1,15 @@
+{
+  "protocol_version": 1,
+  "surface_id": "indicator.active-access",
+  "revision": 7,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "mutable_status",
+  "presentation": { "kind": "indicator", "attention": "passive", "placement": "top", "modality": "modeless", "layer_shell": "prefer", "dismissible": false, "width": 460, "trusted_title": "Active access" },
+  "root": "root",
+  "elements": [
+    { "type": "inline", "id": "root", "children": ["spinner", "status", "resource"], "gap": 3 },
+    { "type": "spinner", "id": "spinner", "label": "Active" },
+    { "type": "status", "id": "status", "severity": "warning", "text": "ash-dev is reading clipboard images" },
+    { "type": "resource_summary", "id": "resource", "name": "Clipboard", "kind": "read", "detail": "Session grant" }
+  ]
+}

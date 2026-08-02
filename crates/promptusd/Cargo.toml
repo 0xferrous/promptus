@@ -1,0 +1,17 @@
+[package]
+name = "promptusd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-channel.workspace = true
+clap.workspace = true
+libc.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+promptus-core = { path = "../promptus-core" }
+serde_json.workspace = true
+unicode-segmentation.workspace = true

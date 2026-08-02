@@ -1,0 +1,23 @@
+{
+  "protocol_version": 1,
+  "surface_id": "chooser.workspace",
+  "revision": 1,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "immutable_interaction",
+  "presentation": { "kind": "chooser", "attention": "normal", "modality": "blocking", "layer_shell": "prefer", "dismissible": true, "width": 620, "trusted_title": "Choose a workspace", "trusted_subtitle": "Selections resolve to opaque Portal handles" },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["title", "explanation", "workspace", "selected", "actions"], "gap": 4 },
+    { "type": "heading", "id": "title", "text": "Select the workspace to share", "provenance": "authority" },
+    { "type": "text", "id": "explanation", "text": "The renderer returns an opaque resource choice. It does not construct or interpret host paths.", "provenance": "authority" },
+    { "type": "choice_group", "id": "workspace", "binding": "/resource/handle", "label": "Available workspaces", "mode": "single", "options": [
+      { "value": "handle:worktree:8f31", "label": "ash", "description": "Rust and OCaml project · ~/dev/fr/ash" },
+      { "value": "handle:worktree:49aa", "label": "agent-stuff", "description": "Rust project · ~/dev/fr/agent-stuff" }
+    ] },
+    { "type": "resource_summary", "id": "selected", "name": "Broker-resolved worktree", "kind": "directory", "detail": "The submitted value is meaningful only to Agent Portal" },
+    { "type": "action_bar", "id": "actions", "children": ["cancel", "choose"] },
+    { "type": "button", "id": "cancel", "label": "Cancel", "action_id": "cancel", "role": "cancel" },
+    { "type": "button", "id": "choose", "label": "Choose", "action_id": "choose", "role": "accept", "submit": ["/resource/handle"] }
+  ],
+  "initial_state": { "/resource/handle": "handle:worktree:8f31" }
+}

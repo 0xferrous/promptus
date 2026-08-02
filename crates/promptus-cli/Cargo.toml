@@ -1,0 +1,18 @@
+[package]
+name = "promptus-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "promptus"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+libc.workspace = true
+promptus-core = { path = "../promptus-core" }
+promptusd = { path = "../promptusd" }
+serde_json.workspace = true

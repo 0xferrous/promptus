@@ -1,0 +1,24 @@
+{
+  "protocol_version": 1,
+  "surface_id": "form.issue-details",
+  "revision": 1,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "immutable_interaction",
+  "presentation": { "kind": "dialog", "attention": "normal", "modality": "blocking", "layer_shell": "prefer", "dismissible": true, "width": 600, "trusted_title": "Additional information", "trusted_subtitle": "Values are returned only when submitted" },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["title", "summary", "attempts", "reproducible", "frequency", "actions"], "gap": 4 },
+    { "type": "heading", "id": "title", "text": "Describe the problem", "provenance": "authority" },
+    { "type": "text_input", "id": "summary", "binding": "/form/summary", "label": "Short summary", "placeholder": "What happened?", "kind": "short_text", "constraints": { "required": true, "min_length": 3, "max_length": 120 } },
+    { "type": "text_input", "id": "attempts", "binding": "/form/attempts", "label": "Attempts", "placeholder": "1", "kind": "integer", "constraints": { "required": true, "min_integer": 1, "max_integer": 20 } },
+    { "type": "checkbox", "id": "reproducible", "binding": "/form/reproducible", "label": "The issue is reproducible" },
+    { "type": "choice_group", "id": "frequency", "binding": "/form/frequency", "label": "Frequency", "mode": "single", "options": [
+      { "value": "sometimes", "label": "Sometimes" },
+      { "value": "always", "label": "Every time" }
+    ], "visible_when": { "op": "equals", "path": "/form/reproducible", "value": true } },
+    { "type": "action_bar", "id": "actions", "children": ["cancel", "submit"] },
+    { "type": "button", "id": "cancel", "label": "Cancel", "action_id": "cancel", "role": "cancel" },
+    { "type": "button", "id": "submit", "label": "Submit", "action_id": "submit", "role": "accept", "submit": ["/form/summary", "/form/attempts", "/form/reproducible", "/form/frequency"] }
+  ],
+  "initial_state": { "/form/summary": "", "/form/attempts": "1", "/form/reproducible": false, "/form/frequency": "sometimes" }
+}

@@ -1,0 +1,14 @@
+{
+  "protocol_version": 1,
+  "surface_id": "notification.completed",
+  "revision": 1,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "mutable_status",
+  "presentation": { "kind": "notification", "attention": "passive", "placement": "top_right", "modality": "modeless", "layer_shell": "prefer", "dismissible": true, "width": 420, "trusted_title": "Ash" },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["status", "body"], "gap": 3 },
+    { "type": "status", "id": "status", "severity": "success", "text": "Image build completed" },
+    { "type": "text", "id": "body", "text": "ash-dev is ready to start.", "provenance": "authority" }
+  ]
+}

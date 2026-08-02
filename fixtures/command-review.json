@@ -1,0 +1,27 @@
+{
+  "protocol_version": 1,
+  "surface_id": "command.review.17",
+  "revision": 1,
+  "catalog_id": "dev.ash.promptus/core/1",
+  "mode": "immutable_interaction",
+  "presentation": { "kind": "dialog", "attention": "required", "modality": "blocking", "layer_shell": "prefer", "dismissible": true, "width": 680, "trusted_title": "Ash Host Execution", "trusted_subtitle": "Request from VM ash-dev" },
+  "root": "root",
+  "elements": [
+    { "type": "stack", "id": "root", "children": ["title", "reason", "command", "cwd", "scope", "actions"], "gap": 4 },
+    { "type": "heading", "id": "title", "text": "Run a command on the host?", "provenance": "authority" },
+    { "type": "notice", "id": "reason", "severity": "info", "title": "Agent explanation", "body": "Run the formatter and inspect changed files before proposing a patch.", "provenance": "requester" },
+    { "type": "code_block", "id": "command", "code": "nix fmt && git diff --stat", "language": "shell" },
+    { "type": "definition_list", "id": "cwd", "items": [
+      { "term": "Working directory", "description": "/home/user/project", "provenance": "authority" },
+      { "term": "Environment", "description": "Sanitized host environment", "provenance": "authority" }
+    ] },
+    { "type": "choice_group", "id": "scope", "binding": "/grant", "label": "Approval", "mode": "single", "options": [
+      { "value": "once", "label": "Run this command once" },
+      { "value": "matching", "label": "Allow matching commands this session", "description": "The Portal determines the exact matching rule" }
+    ] },
+    { "type": "action_bar", "id": "actions", "children": ["cancel", "run"] },
+    { "type": "button", "id": "cancel", "label": "Cancel", "action_id": "cancel", "role": "cancel" },
+    { "type": "button", "id": "run", "label": "Run", "action_id": "run", "role": "accept", "submit": ["/grant"] }
+  ],
+  "initial_state": { "/grant": "once" }
+}
