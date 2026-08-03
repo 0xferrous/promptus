@@ -77,17 +77,17 @@ nix develop --command ./scripts/generate-screenshots.sh indicator
 
 A persistent renderer daemon is optional. The client first tries the normal Unix socket. If no daemon is listening, it starts GPUI in the client process, serves only that request, and tears down the renderer when the request window exits.
 
-Therefore this works directly:
+Therefore this works directly through the `promptus-cli` flake app:
 
 ```sh
-nix develop --command cargo run -p promptus-cli -- demo permission
-nix develop --command cargo run -p promptus-cli -- demo destructive
-nix develop --command cargo run -p promptus-cli -- demo command-review
-nix develop --command cargo run -p promptus-cli -- demo form
-nix develop --command cargo run -p promptus-cli -- demo chooser
-nix develop --command cargo run -p promptus-cli -- demo progress
-nix develop --command cargo run -p promptus-cli -- demo notification
-nix develop --command cargo run -p promptus-cli -- demo indicator
+nix run .#promptus-cli -- demo permission
+nix run .#promptus-cli -- demo destructive
+nix run .#promptus-cli -- demo command-review
+nix run .#promptus-cli -- demo form
+nix run .#promptus-cli -- demo chooser
+nix run .#promptus-cli -- demo progress
+nix run .#promptus-cli -- demo notification
+nix run .#promptus-cli -- demo indicator
 ```
 
 For repeated or concurrently managed surfaces, start the persistent daemon first:
@@ -101,13 +101,13 @@ The same client commands will discover and use it. Connection failures other tha
 Validate without displaying:
 
 ```sh
-cargo run -p promptus-cli -- validate fixtures/permission.json
+nix run .#promptus-cli -- validate fixtures/permission.json
 ```
 
 Present an arbitrary validated document:
 
 ```sh
-cargo run -p promptus-cli -- present path/to/document.json
+nix run .#promptus-cli -- present path/to/document.json
 ```
 
 The default socket is `$XDG_RUNTIME_DIR/promptus/promptusd.sock`, or `/tmp/promptus-$UID/promptusd.sock` when no runtime directory is available.

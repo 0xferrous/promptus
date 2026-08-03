@@ -26,6 +26,18 @@
       });
 
       apps = forAllSystems (pkgs: {
+        promptus-cli = {
+          type = "app";
+          program = toString (pkgs.writeShellScript "promptus-cli" ''
+            set -eu
+            if [ ! -f "$PWD/Cargo.toml" ] || [ ! -d "$PWD/crates/promptus-cli" ]; then
+              echo "run this command from the Promptus repository root" >&2
+              exit 1
+            fi
+            exec ${pkgs.nix}/bin/nix develop "$PWD" --command cargo run -q -p promptus-cli -- "$@"
+          '');
+        };
+
         screenshots = {
           type = "app";
           program = toString (pkgs.writeShellScript "promptus-screenshots" ''
